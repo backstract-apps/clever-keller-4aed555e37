@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: clever-keller-4aed555e37-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-2840e3-coll-42ccbb3173e5495eac49c5d62c8571fa/ # e.g. /infallible-naveen-... clever-keller-4aed555e37/
+  scaleTargetRef:
+    name: clever-keller-4aed555e37-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: clever-keller-4aed555e37-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
